@@ -1,22 +1,29 @@
-# Automated Email & OCR Report Ingestion Pipeline
+# Automated Email & OCR Report Pipeline
 
-A Python automation workflow built to eliminate repetitive manual handling of recurring daily email reports—automatically connecting to an inbox via IMAP, downloading attachments, standardizing filenames, and inspecting report content with OCR[cite: 17].
+A Python workflow designed to automate recurring daily report retrieval, filename sanitization, and visual report/graph inspection—reducing manual file handling, avoiding naming collisions, and flagging report anomalies faster.
 
-## Problem Solved
-Manually checking recurring emails, downloading attachments, renaming files consistently, and inspecting visual report pages or charts is time-consuming and prone to human error or skipped files[cite: 17].
+## Overview
+Handling recurring operational report emails manually—downloading attachments, renaming files consistently, and inspecting visual charts or status indicators—is time-consuming and prone to human error or missed files. This pipeline automates the retrieval and verification workflow using Python.
 
-## How It Works
-1. **Email Retrieval (`auto_download.py`):** Connects securely over IMAP (`imaplib`), filters messages by sender and target/current date, and saves attachments into a structured output directory[cite: 17].
-2. **Filename Sanitization:** Cleans invalid characters and extra whitespace so saved files stay organized and collision-free[cite: 17].
-3. **Report Verification & Processing (`check_graphs.py`):** Processes report outputs/visuals to support faster anomaly spotting and reporting workflows[cite: 17].
+## Key Features
+* **Automated Email Retrieval (`auto_download.py`):** Connects via IMAP (`imaplib`) and parses messages (`email`) filtered by sender and target/current date to download report attachments automatically.
+* **Filename Sanitization & Organization:** Cleans control characters, invalid path symbols, and extra spacing from subjects/filenames so files stay organized and collision-free.
+* **Visual Report & Graph Inspection (`check_graphs.py`):** Processes report pages/visuals (such as converting PDF pages to images and running OCR checks) to help spot missing data or status anomalies quickly.
+
+## Project Structure
+* `auto_download.py` — Connects to the mail server, filters emails by sender and date, sanitizes filenames, and saves attachments to the target directory.
+* `check_graphs.py` — Inspects/processes report visuals and checks for status indicators or anomalies.
 
 ## Tech Stack
 * **Language:** Python 3
-* **Standard & External Libraries:** `imaplib`, `email`, `os`, `re`, `datetime`, OCR/image & data utilities
+* **Core Libraries & Tools:** `imaplib`, `email`, `os`, `re`, `datetime`, PDF-to-image / OCR utilities
 
-## Setup & Usage
-1. Clone the repository and create/activate a virtual environment.
-2. Set your configuration values or environment variables (`EMAIL_ACCOUNT`, `APP_PASSWORD`, `SAVE_FOLDER`, `SENDER_EMAIL`)[cite: 17]—never commit real credentials or confidential company data.
-3. Run the script:
+## Setup & Configuration
+1. Clone the repository and create/activate a virtual environment:
    ```bash
-   python auto_download.py
+   git clone [https://github.com/afnanhariz/YOUR-AUTOMATION-REPO.git](https://github.com/afnanhariz/YOUR-AUTOMATION-REPO.git)
+   cd YOUR-AUTOMATION-REPO
+   python -m venv .venv
+   # Windows (PowerShell):
+   .venv\Scripts\Activate.ps1
+   pip install -r requirements.txt
